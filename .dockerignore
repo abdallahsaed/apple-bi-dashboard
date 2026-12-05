@@ -1,0 +1,5 @@
+.git
+.venv
+__pycache__
+tools/amcharts-bundle/node_modules
+data/apple_bi.db

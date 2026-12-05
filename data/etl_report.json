@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "built_seconds": 27.6,
+  "source_archive": "apple_retail_dataset.zip",
+  "source_checks": {
+    "category": {
+      "rows": 10,
+      "columns": [
+        "category_id",
+        "category_name"
+      ],
+      "empty_values": 0,
+      "duplicate_rows": 0,
+      "pk_unique": true
+    },
+    "products": {
+      "rows": 89,
+      "columns": [
+        "Product_ID",
+        "Product_Name",
+        "Category_ID",
+        "Launch_Date",
+        "Price"
+      ],
+      "empty_values": 0,
+      "duplicate_rows": 0,
+      "pk_unique": true
+    },
+    "sales": {
+      "rows": 1040200,
+      "columns": [
+        "sale_id",
+        "sale_date",
+        "store_id",
+        "product_id",
+        "quantity"
+      ],
+      "empty_values": 0,
+      "duplicate_rows": 0,
+      "pk_unique": true
+    },
+    "stores": {
+      "rows": 75,
+      "columns": [
+        "Store_ID",
+        "Store_Name",
+        "City",
+        "Country"
+      ],
+      "empty_values": 0,
+      "duplicate_rows": 0,
+      "pk_unique": true
+    },
+    "warranty": {
+      "rows": 30000,
+      "columns": [
+        "claim_id",
+        "claim_date",
+        "sale_id",
+        "repair_status"
+      ],
+      "empty_values": 0,
+      "duplicate_rows": 0,
+      "pk_unique": true
+    },
+    "orphans": {
+      "sales.store_id": 0,
+      "sales.product_id": 0,
+      "products.Category_ID": 0,
+      "warranty.sale_id": 0
+    },
+    "warranty_sale_id_unique": true
+  },
+  "reconciliation": {
+    "row_counts": {
+      "fact_sales": [
+        1040200,
+        1040200
+      ],
+      "fact_warranty": [
+        30000,
+        30000
+      ],
+      "dim_product": [
+        89,
+        89
+      ],
+      "dim_store": [
+        75,
+        75
+      ],
+      "dim_category": [
+        10,
+        10
+      ]
+    },
+    "total_units": [
+      5721344,
+      5721344
+    ],
+    "total_revenue": [
+      6166293030.0,
+      6166293030.0
+    ],
+    "foreign_key_violations": 0,
+    "integrity_check": "ok"
+  },
+  "quality_flags": {
+    "pre_launch_sales": 493143,
+    "pre_sale_claims": 2687,
+    "claims_over_1yr": 21245,
+    "duplicate_store_names": 12,
+    "duplicate_product_names": 2
+  },
+  "db_size_mb": 153.3
+}

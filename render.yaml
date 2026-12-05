@@ -1,0 +1,14 @@
+# Render Blueprint (https://render.com). The SQLite database is rebuilt from the committed source
+# ZIP during every build, so the app does not depend on a persistent disk and the 153 MB database
+# file never has to be committed to Git (GitHub rejects files over 100 MB).
+services:
+  - type: web
+    name: apple-bi-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python etl/build_db.py
+    startCommand: gunicorn wsgi:app --workers 2 --threads 2 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3

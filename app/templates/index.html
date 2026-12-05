@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple Business Intelligence Dashboard</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/schibsted-grotesk-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">Apple Retail</div>
+        <div class="brand-sub">Business Intelligence</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#overview" data-page="overview">Overview</a>
+      <a href="#sales" data-page="sales">Sales</a>
+      <a href="#products" data-page="products">Products</a>
+      <a href="#geography" data-page="geography">Geography</a>
+      <a href="#warranty" data-page="warranty">Warranty</a>
+      <a href="#data" data-page="data">Data and quality</a>
+    </nav>
+    <p class="disclosure">
+      Built on a sample retail dataset (Jan 2020 to Nov 12, 2024). Figures are not official Apple results.
+      Revenue is quantity × list price.
+    </p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title-row">
+        <div>
+          <h1 id="page-title">Overview</h1>
+          <p id="page-sub" class="page-sub"></p>
+        </div>
+        <button class="menu-btn" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+      </div>
+      <section class="filters" aria-label="Filters">
+        <div class="filter date-filter">
+          <label for="f-preset">Period</label>
+          <div class="date-row">
+            <select id="f-preset">
+              <option value="all">All data</option>
+              <option value="2024">2024 (to Nov 12)</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+              <option value="last12">Last 12 months</option>
+              <option value="custom">Custom</option>
+            </select>
+            <input type="date" id="f-start" aria-label="Start date">
+            <span class="date-sep" aria-hidden="true">to</span>
+            <input type="date" id="f-end" aria-label="End date">
+          </div>
+        </div>
+        <div class="filter" data-ms="region"></div>
+        <div class="filter" data-ms="country"></div>
+        <div class="filter" data-ms="store"></div>
+        <div class="filter" data-ms="category"></div>
+        <div class="filter" data-ms="product"></div>
+        <div class="filter" data-ms="status" hidden></div>
+        <button class="btn-ghost" id="f-reset" type="button">Reset filters</button>
+      </section>
+      <div class="chips" id="active-chips" aria-live="polite"></div>
+    </header>
+
+    <div id="page" class="page" tabindex="-1"></div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='vendor/amcharts5.bundle.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
