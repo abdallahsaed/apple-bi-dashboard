@@ -151,15 +151,7 @@ apple-bi-dashboard/
 └── wsgi.py               entry point
 ```
 
-| Documentation | |
-| --- | --- |
-| [`docs/Apple_BI_Dashboard_Report.pdf`](docs/Apple_BI_Dashboard_Report.pdf) | Full academic report |
-| [`docs/KPI_DEFINITIONS.md`](docs/KPI_DEFINITIONS.md) | Every KPI with its formula and limitations |
-| [`docs/CHARTS.md`](docs/CHARTS.md) | Every chart: question, data, aggregation, axes, colours, rationale |
-| [`docs/API.md`](docs/API.md) | API endpoints and parameters |
-| [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) | Tables, columns and data cleaning |
 
----
 
 **Built with** Python · pandas · SQLite · Flask · HTML/CSS/JavaScript · amCharts 5
 
